@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html style="font-size: 16px;" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <title>Program</title>
+    <link rel="stylesheet" href="nicepage.css" media="screen">
+    <link rel="stylesheet" href="Program.css" media="screen">
+    <script class="u-script" type="text/javascript" src="jquery.js" defer=""></script>
+    <script class="u-script" type="text/javascript" src="nicepage.js" defer=""></script>
+    <meta name="generator" content="Nicepage 7.1.0, nicepage.com">
+    <link id="u-theme-google-font" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,100i,300,300i,400,400i,500,500i,700,700i,900,900i|Open+Sans:300,300i,400,400i,500,500i,600,600i,700,700i,800,800i">
+    <style>
+        /* Custom styles to fix alignment and layout issues */
+        
+        /* Fix Logo Size and Header Layout */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            flex-wrap: nowrap; /* Prevent wrapping to keep menu on same line */
+        }
+        .logo-img {
+            max-width: 300px;
+            height: auto;
+        }
+        .header-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 10px 0;
+            flex-grow: 1;
+            padding: 0 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 767px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .header-text {
+                order: 3;
+                width: 100%;
+                padding: 10px 0;
+                text-align: center;
+                font-size: 1rem;
+            }
+            .logo-img {
+                max-width: 180px;
+            }
+        }
+
+        /* Speaker Grid - 3 per row */
+        .speaker-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 991px) {
+            .speaker-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .speaker-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo-img {
+                max-width: 200px;
+            }
+        }
+
+        .speaker-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .speaker-card img {
+            width: 200px;
+            height: 267px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .speaker-card img:hover {
+            transform: scale(1.05);
+        }
+        .speaker-info {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .speaker-name {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        .speaker-title {
+            display: block;
+            color: #444;
+        }
+
+        /* Programme Table Styles */
+        .programme-wrapper {
+            margin-top: 10px;
+        }
+        .programme-day-header {
+            font-family: 'Roboto', 'Open Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #478ac9;
+            padding: 10px 16px;
+            margin-top: 30px;
+            margin-bottom: 0;
+            border-radius: 4px 4px 0 0;
+        }
+        .programme-day-header.break-day {
+            background-color: #888;
+            font-style: italic;
+        }
+        .programme-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Roboto', 'Open Sans', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+        .programme-table thead tr {
+            background-color: #e8f0f9;
+        }
+        .programme-table thead th {
+            padding: 10px 16px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #333;
+            border: 1px solid #d0dce8;
+            text-align: left;
+        }
+        .programme-table tbody tr {
+            border: 1px solid #d0dce8;
+        }
+        .programme-table tbody tr:nth-child(even) {
+            background-color: #f7fafd;
+        }
+        .programme-table tbody tr:hover {
+            background-color: #eef4fb;
+        }
+        .programme-table td {
+            padding: 10px 16px;
+            border: 1px solid #d0dce8;
+            vertical-align: top;
+            line-height: 1.55;
+            color: #222;
+        }
+        .programme-table td.time-col {
+            white-space: nowrap;
+            font-weight: 500;
+            color: #478ac9;
+            width: 170px;
+        }
+        .programme-table td .activity-main {
+            font-weight: 600;
+        }
+        .programme-table td .activity-detail {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 2px;
+        }
+        .programme-table tr.break-row td {
+            background-color: #f0f0f0;
+            color: #666;
+            font-style: italic;
+        }
+        .programme-table tr.social-row td {
+            background-color: #fdf6ec;
+        }
+    </style>
+</head>
+<body data-path-to-root="./" data-include-products="false" class="u-body u-xl-mode" data-lang="en">
+    <header class="u-clearfix u-header" id="sec-b325" style="background-color: white; border-bottom: 1px solid #eee;">
+        <div class="u-clearfix u-sheet u-sheet-1">
+            <div class="header-container">
+                <img class="logo-img" src="images/image.png" alt="NUS Computing Logo">
+                <p class="header-text">Fuzzing and Software Security Summer School</p>
+                
+                <nav class="u-menu u-menu-one-level u-offcanvas u-menu-1">
+                    <div class="menu-collapse" style="font-size: 1rem; letter-spacing: 0px;">
+                        <a class="u-button-style u-nav-link" href="#">
+                            <svg class="u-svg-link" viewBox="0 0 24 24"><use xlink:href="#menu-hamburger"></use></svg>
+                            <svg class="u-svg-content" version="1.1" id="menu-hamburger" viewBox="0 0 16 16"><g><rect y="1" width="16" height="2"></rect><rect y="7" width="16" height="2"></rect><rect y="13" width="16" height="2"></rect></g></svg>
+                        </a>
+                    </div>
+                    <div class="u-custom-menu u-nav-container">
+                        <ul class="u-nav u-unstyled u-nav-1">
+                            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="index.html" style="padding: 10px 15px;">Home</a></li>
+                            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Program.html" style="padding: 10px 15px;">Program</a></li>
+                            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Registration.html" style="padding: 10px 15px;">Registration</a></li>
+                            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Past-Editions.html" style="padding: 10px 15px;">Past Editions</a></li>
+                            <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Contact.html" style="padding: 10px 15px;">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="u-custom-menu u-nav-container-collapse">
+                        <div class="u-black u-container-style u-inner-container-layout u-opacity u-opacity-95 u-sidenav">
+                            <div class="u-inner-container-layout u-sidenav-overflow">
+                                <div class="u-menu-close"></div>
+                                <ul class="u-align-center u-nav u-popupmenu-items u-unstyled u-nav-2">
+                                    <li class="u-nav-item"><a class="u-button-style u-nav-link" href="index.html">Home</a></li>
+                                    <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Program.html">Program</a></li>
+                                    <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Registration.html">Registration</a></li>
+                                    <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Past-Editions.html">Past Editions</a></li>
+                                    <li class="u-nav-item"><a class="u-button-style u-nav-link" href="Contact.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="u-black u-menu-overlay u-opacity u-opacity-70"></div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="u-clearfix u-section-1" id="sec-85c8">
+        <div class="u-clearfix u-sheet u-sheet-1">
+            <p class="u-text u-text-default u-text-1" style="font-size: 2.5rem; margin-top: 40px; margin-bottom: 10px; text-align: center; font-weight: 300;">Guest Speakers</p>
+            
+            <div class="speaker-grid">
+                <!-- Row 1 -->
+                <div class="speaker-card">
+                    <a href=https://people.inf.ethz.ch/suz/ target="_blank">
+                        <img src="images/SuZhendong.png" alt="Prof. Su Zhendong">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Prof. Su Zhendong</span>
+                        <span class="speaker-title">Department of Computer Science<br>ETH Zurich</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <a href=https://antithesis.com/company/leadership/ target="_blank">
+                        <img src="images/WillWilson.png" alt="Mr. Will Wilson">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Mr. Will Wilson</span>
+                        <span class="speaker-title">CEO, Antithesis</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <a href="https://www.doc.ic.ac.uk/~cristic/" target="_blank">
+                        <img src="images/CristianCadar.png" alt="Prof. Cristian Cadar">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Prof. Cristian Cadar</span>
+                        <span class="speaker-title">Department of Computing<br>Imperial College London</span>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="speaker-card">
+                    <a href=https://www.sydney.edu.au/engineering/about/our-people/academic-staff/rahul-gopinath.html target="_blank">
+                        <img src="images/RahulGopinath.png" alt="Dr. Rahul Gopinath">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Dr. Rahul Gopinath</span>
+                        <span class="speaker-title">School of Computer Science<br>the University of Sydney</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <a href=https://people.epfl.ch/mathias.payer?lang=en target="_blank">
+                        <img src="images/MathiasPayer.png" alt="Prof. Mathias Payer">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Prof. Mathias Payer</span>
+                        <span class="speaker-title">School of Computer and Communication Sciences, EPFL</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <a href=https://www.thss.tsinghua.edu.cn/en/faculty/yujiang.htm target="_blank">
+                        <img src="images/YuJiang.png" alt="Prof. Jiang Yu">
+                    </a>
+                    <div class="speaker-info">
+                        <span class="speaker-name">Prof. Jiang Yu</span>
+                        <span class="speaker-title">School of Software<br>Tsinghua University</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="u-clearfix u-section-2" id="sec-0936" style="margin-top: 60px;">
+        <div class="u-clearfix u-sheet u-sheet-1">
+            <p class="u-align-left u-text u-text-1" style="font-weight: 700; font-size: 1.8rem; border-bottom: 2px solid #478ac9; display: inline-block; margin-bottom: 20px;">Venue</p>
+            <p class="u-align-left u-text u-text-2" style="font-size: 1.1rem; line-height: 1.6;">
+                National University of Singapore<br>
+                i3 building, 21 Heng Mui Keng Ter<br>
+                Floor 1, LT38<br>
+                Singapore 119613
+            </p>
+            <div class="u-expanded-width u-grey-light-2 u-map u-map-1" style="height: 450px; margin-top: 30px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                <iframe class="embed-responsive-item" style="width: 100%; height: 100%; border: 0;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8033610139514!2d103.77572599999999!3d1.2923930000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da1a558f602c37%3A0xe73a950a9ede117d!2sNUS%20Enterprise!5e0!3m2!1sen!2ssg!4v1769480471604!5m2!1sen!2ssg" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="u-align-center u-clearfix u-section-3" id="sec-5e14" style="margin-top: 60px; margin-bottom: 60px;">
+        <div class="u-clearfix u-sheet u-sheet-1">
+            <p class="u-align-left u-text u-text-1" style="font-weight: 700; font-size: 1.8rem; border-bottom: 2px solid #478ac9; display: inline-block; margin-bottom: 20px;">Program Schedule</p>
+            <p class="u-align-left u-text u-text-2" style="font-size: 1rem; color: #555; margin-bottom: 24px; font-style: italic;">
+                Tentative Programme — details subject to change closer to the event date.
+            </p>
+
+            <div class="programme-wrapper">
+                <!-- Monday 25 May 2026 -->
+                <div class="programme-day-header">Monday &ndash; 25 May 2026</div>
+                <table class="programme-table">
+                    <thead>
+                        <tr>
+                            <th style="width:170px;">Time</th>
+                            <th>Activities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">8:30am – 9:15am</td>
+                            <td><span class="activity-main">Registration</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">9:15am – 9:30am</td>
+                            <td><span class="activity-main">Participants to be seated</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">9:30am – 10am</td>
+                            <td><span class="activity-main">Welcome Speech</span><div class="activity-detail">Prof. Abhik Roychoudhury</div></td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">10am – 11am</td>
+                            <td>
+                                <span class="activity-main">Keynote Speech: Specification Crisis, Specification Engineering</span>
+                                <div class="activity-detail">Prof. Su Zhendong</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">11am – 11:30am</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">11:30am – 12:30pm</td>
+                            <td><span class="activity-main">Hackathon Announcement &amp; Team Formation and Rules</span><div class="activity-detail"> Dr. Luo Zhengxiong &amp; Dr. Jiang Yuancheng</div></td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">12:30pm</td>
+                            <td><span class="activity-main">Group Photo Taking</span></td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">12:30pm – 2pm</td>
+                            <td>Lunch</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">2pm – 3pm</td>
+                            <td>
+                                <span class="activity-main">Lecture: Introduction to Dynamic Symbolic Execution and KLEE</span>
+                                <div class="activity-detail">Prof. Cristian Cadar</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">3pm – 3:30pm</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">3:30pm – 5pm</td>
+                            <td>
+                                <span class="activity-main">Lecture: Introduction to Dynamic Symbolic Execution and KLEE</span>
+                                <div class="activity-detail">Prof. Cristian Cadar</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Tuesday 26 May 2026 -->
+                <div class="programme-day-header" style="margin-top:30px;">Tuesday &ndash; 26 May 2026</div>
+                <table class="programme-table">
+                    <thead>
+                        <tr>
+                            <th style="width:170px;">Time</th>
+                            <th>Activities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">9am – 10am</td>
+                            <td>
+                                <span class="activity-main">Dialogue: The role of the human engineer in the age of AI</span>
+                                <div class="activity-detail">Mr. Will Wilson, CEO Antithesis with Dr. Leslie Teo, AI Singapore</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">10am – 10:30am</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">10:30am – 12:30pm</td>
+                            <td>
+                                <span class="activity-main">Lecture: From "What the Fuzz" to "ALL the Fuzz"</span>
+                                <div class="activity-detail">Prof. Mathias Payer</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">12:30pm – 2pm</td>
+                            <td>Lunch</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">2pm – 3pm</td>
+                            <td>
+                                <span class="activity-main">Lecture: From "What the Fuzz" to "ALL the Fuzz"</span>
+                                <div class="activity-detail">Prof. Mathias Payer</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">3pm – 3:30pm</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">3:30pm – 4:30pm</td>
+                            <td>
+                                <span class="activity-main">Talk by research staff</span>
+                                <div class="activity-detail"> Dr. Luo Zhengxiong and Dr. Jiang Yuancheng</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">4:30pm – 6pm</td>
+                            <td><span class="activity-main">Poster Session by PhD Students &amp; Informal Questions for Hackathon</span></td>
+                        </tr>
+                        <tr class="social-row">
+                            <td class="time-col">6:30pm – 8pm</td>
+                            <td><span class="activity-main">Dinner</span><div class="activity-detail">The Scholar, NUSS</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- 27 May — Public Holiday -->
+                <div class="programme-day-header break-day" style="margin-top:30px; border-radius:4px;">27 May 2026 &ndash; Break (Public Holiday: Haji PH)</div>
+
+                <!-- Thursday 28 May 2026 -->
+                <div class="programme-day-header" style="margin-top:30px;">Thursday &ndash; 28 May 2026</div>
+                <table class="programme-table">
+                    <thead>
+                        <tr>
+                            <th style="width:170px;">Time</th>
+                            <th>Activities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">9am – 10:30am</td>
+                            <td>
+                                <span class="activity-main">Lecture: Specification for Free: Behavior-Driven Fuzzing with Inferred Specifications</span>
+                                <div class="activity-detail">Dr. Rahul Gopinath</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">10:30am – 11am</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">11am – 12:30pm</td>
+                            <td>
+                                <span class="activity-main">Lecture: Specification for Free: Behavior-Driven Fuzzing with Inferred Specifications</span>
+                                <div class="activity-detail">Dr. Rahul Gopinath</div>
+                            </td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">12:30pm – 2pm</td>
+                            <td>Lunch</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">2pm – 3pm</td>
+                            <td>
+                                <span class="activity-main">Talk by a graduating student: Concurrency Fuzzing</span>
+                                <div class="activity-detail">Dylan Wolff</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">3pm – 4pm</td>
+                            <td><span class="activity-main">Answering Questions about Hackathon</span><div class="activity-detail"> Dr. Luo Zhengxiong / Dr. Jiang Yuancheng</div></td>
+                        </tr>
+                        <tr class="break-row">
+                            <td class="time-col">4pm – 4:30pm</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">4:30pm – 5:30pm</td>
+                            <td><span class="activity-main">Time for students to work on Hackathon</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Friday 29 May 2026 -->
+                <div class="programme-day-header" style="margin-top:30px;">Friday &ndash; 29 May 2026</div>
+<table class="programme-table">
+    <thead>
+        <tr>
+            <th style="width:170px;">Time</th>
+            <th>Activities</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="time-col">9am – 10:30am</td>
+            <td>
+                <span class="activity-main">Lecture: Towards Intelligent Database Fuzzing: From Multi-Dimensional Input Generation to Critical Vulnerability Detection</span>
+                <div class="activity-detail">Prof. Jiang Yu</div>
+            </td>
+        </tr>
+        <tr class="break-row">
+            <td class="time-col">10:30am – 11am</td>
+            <td>Tea Break</td>
+        </tr>
+        <tr>
+            <td class="time-col">11am – 12:30pm</td>
+            <td>
+                <span class="activity-main">Lecture: Towards Intelligent Database Fuzzing: From Multi-Dimensional Input Generation to Critical Vulnerability Detection</span>
+                <div class="activity-detail">Prof. Jiang Yu</div>
+            </td>
+        </tr>
+        <tr class="break-row">
+            <td class="time-col">12:30pm – 2pm</td>
+            <td>Lunch</td>
+        </tr>
+        <tr>
+            <td class="time-col">2pm – 3pm</td>
+            <td><span class="activity-main">Hackathon Prize Presentation &amp; Closing Session</span><div class="activity-detail"> Dr. Luo Zhengxiong</div></td>
+        </tr>
+    </tbody>
+</table>
+</div><!-- end .programme-wrapper -->
+        </div>
+    </section>
+
+    <footer class="u-align-center u-clearfix u-container-align-center u-footer u-grey-80" id="sec-3362" style="padding: 30px 0;">
+        <div class="u-clearfix u-sheet u-valign-middle u-sheet-1">
+            <p class="u-small-text u-text u-text-variant u-text-1">
+                Copyright @2025 – All Right Reserved, <b>Trustworthy and Secure Software (TSS)</b> Group @ NUS.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
